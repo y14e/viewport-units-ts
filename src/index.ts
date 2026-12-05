@@ -36,17 +36,14 @@ export function updateViewportUnits(element = root): () => void {
 
     lastVw = vw;
     lastVh = vh;
-
-    for (const [name, value] of Object.entries({
+    Object.entries({
       vb: isHorizontal ? vh : vw,
       vh: vh,
       vi: isHorizontal ? vw : vh,
       vmax: Math.max(vw, vh),
       vmin: Math.min(vw, vh),
       vw: vw,
-    })) {
-      style.setProperty(`--${name}`, `${value}`);
-    }
+    }).map(([name, value]) => style.setProperty(`--${name}`, `${value}`));
   }
 
   function onResize(): void {
@@ -57,11 +54,7 @@ export function updateViewportUnits(element = root): () => void {
 
   let controller: AbortController | null = new AbortController();
   const { signal } = controller;
-
-  for (const viewport of [window, window.visualViewport]) {
-    viewport?.addEventListener('resize', onResize, { signal });
-  }
-
+  [window, window.visualViewport].map((v) => v?.addEventListener('resize', onResize, { signal }));
   let observer: ResizeObserver | null = new ResizeObserver(onResize);
   observer.observe(root);
   onResize();
@@ -78,10 +71,7 @@ export function updateViewportUnits(element = root): () => void {
       timer = undefined;
     }
 
-    for (const name of ['vb', 'vh', 'vi', 'vmax', 'vmin', 'vw'] as const) {
-      style.removeProperty(`--${name}`);
-    }
-
+    (['vb', 'vh', 'vi', 'vmax', 'vmin', 'vw'] as const).map((n) => style.removeProperty(`--${n}`));
     initialized.delete(element);
   };
 }
