@@ -43,7 +43,7 @@ export function updateViewportUnits(element = root): () => void {
       vmax: Math.max(vw, vh),
       vmin: Math.min(vw, vh),
       vw: vw,
-    }).map(([name, value]) => style.setProperty(`--${name}`, `${value}`));
+    }).map(([n, v]) => style.setProperty(`--${n}`, `${v}`));
   }
 
   function onResize(): void {
