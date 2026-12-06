@@ -43,7 +43,7 @@ export function updateViewportUnits(element = root): () => void {
       vmax: Math.max(vw, vh),
       vmin: Math.min(vw, vh),
       vw: vw,
-    }).map(([name, value]) => style.setProperty(`--${name}`, `${value}`));
+    }).map(([n, v]) => style.setProperty(`--${n}`, `${v}`));
   }
 
   function onResize(): void {
@@ -54,9 +54,7 @@ export function updateViewportUnits(element = root): () => void {
 
   let controller: AbortController | null = new AbortController();
   const { signal } = controller;
-  [window, window.visualViewport].map((viewport) =>
-    viewport?.addEventListener('resize', onResize, { signal }),
-  );
+  [window, window.visualViewport].map((v) => v?.addEventListener('resize', onResize, { signal }));
   let observer: ResizeObserver | null = new ResizeObserver(onResize);
   observer.observe(root);
   onResize();
@@ -73,9 +71,7 @@ export function updateViewportUnits(element = root): () => void {
       timer = undefined;
     }
 
-    (['vb', 'vh', 'vi', 'vmax', 'vmin', 'vw'] as const).map((name) =>
-      style.removeProperty(`--${name}`),
-    );
+    (['vb', 'vh', 'vi', 'vmax', 'vmin', 'vw'] as const).map((n) => style.removeProperty(`--${n}`));
     initialized.delete(element);
   };
 }
