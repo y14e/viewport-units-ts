@@ -37,7 +37,7 @@ export function updateViewportUnits(element = root): () => void {
     lastVw = vw;
     lastVh = vh;
 
-    for (const [name, value] of Object.entries({
+    for (const [prop, value] of Object.entries({
       vb: isHorizontal ? vh : vw,
       vh: vh,
       vi: isHorizontal ? vw : vh,
@@ -45,7 +45,7 @@ export function updateViewportUnits(element = root): () => void {
       vmin: Math.min(vw, vh),
       vw: vw,
     })) {
-      style.setProperty(`--${name}`, `${value}`);
+      style.setProperty(`--${prop}`, `${value}`);
     }
   }
 
@@ -78,8 +78,8 @@ export function updateViewportUnits(element = root): () => void {
       timer = undefined;
     }
 
-    for (const name of ['vb', 'vh', 'vi', 'vmax', 'vmin', 'vw'] as const) {
-      style.removeProperty(`--${name}`);
+    for (const prop of ['vb', 'vh', 'vi', 'vmax', 'vmin', 'vw'] as const) {
+      style.removeProperty(`--${prop}`);
     }
 
     initialized.delete(element);
