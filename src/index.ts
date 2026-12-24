@@ -27,8 +27,7 @@ export function updateViewportUnits(element = root): () => void {
 
   function update(): void {
     timer = undefined;
-    const { clientWidth: w, clientHeight: h } = root;
-    const [vw, vh] = [w / 100, h / 100];
+    const [vw, vh] = [root.clientWidth / 100, root.clientHeight / 100];
 
     if (vw === lastVw && vh === lastVh) {
       return;
